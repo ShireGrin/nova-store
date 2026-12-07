@@ -2,7 +2,7 @@
 
 Tienda en línea de demostración construida con **Angular 19** como prueba técnica. La aplicación consume la API pública [dummyjson.com/products](https://dummyjson.com/products) y ofrece catálogo con búsqueda por nombre y paginación, más vista de detalle de producto. La interfaz está íntegramente en español y es responsive de 320 px a escritorio.
 
-Todo el estado vive en el cliente: no hay backend, autenticación ni base de datos.
+Todo el estado vive en el cliente: no hay backend, autenticación ni base de datos. El mismo contenido está disponible dentro de la aplicación en `/documentacion`.
 
 - Demo: <https://nova.shiregrin.co>
 - Repositorio: <https://gitea.shiregrin.co/ShireGrin/nova-store>
@@ -37,9 +37,11 @@ src/
       product-display.ts        # helpers puros (descuento, estrellas, stock, políticas)
       products.service.ts       # HttpClient + dummyjson (catálogo completo)
       format-price.ts           # formato de precio compartido
+      project-docs.ts           # contenido de la página de documentación
     pages/
       catalog/                  # catálogo: búsqueda + paginación
       product-detail/           # detalle: galería, ficha del producto y reseñas
+      docs/                     # documentación técnica en /documentacion
   styles/
     _tokens.scss                # tokens de diseño (colores, tipografía, espaciado...)
   styles.scss                   # estilos globales
