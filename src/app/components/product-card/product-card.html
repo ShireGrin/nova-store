@@ -13,7 +13,7 @@
       <p class="eyebrow">{{ brand }}</p>
     }
     @if (product().category; as category) {
-      <p class="card__category">{{ category }}</p>
+      <p class="card__category">{{ humanCategory() }}</p>
     }
     <h3 class="card__title">{{ product().title }}</h3>
     @if (hasRating()) {
@@ -36,14 +36,14 @@
       } @else {
         <span class="price">{{ formattedPrice() }}</span>
       }
-      <span
-        class="stock"
-        [class.stock--low]="stockTone() === 'low'"
-        [class.stock--out]="stockTone() === 'out'"
-      >
-        <span class="stock__dot" aria-hidden="true"></span>
-        <span>{{ stockText() }}</span>
-      </span>
     </div>
+    <span
+      class="stock"
+      [class.stock--low]="stockTone() === 'low'"
+      [class.stock--out]="stockTone() === 'out'"
+    >
+      <span class="stock__dot" aria-hidden="true"></span>
+      <span>{{ stockText() }}</span>
+    </span>
   </div>
 </a>

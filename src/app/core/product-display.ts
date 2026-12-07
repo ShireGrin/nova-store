@@ -96,6 +96,17 @@ export function stockLabel(stock?: number): string {
   return `${stock} disponibles`;
 }
 
+export function humanizeLabel(value?: string): string {
+  if (!value) {
+    return '';
+  }
+  const cleaned = value.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!cleaned) {
+    return '';
+  }
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
 export function translatePolicy(text?: string): string {
   if (!text) {
     return '';

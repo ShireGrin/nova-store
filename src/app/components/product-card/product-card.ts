@@ -7,6 +7,7 @@ import {
   discountLabel,
   ratingFillPercent,
   ratingString,
+  humanizeLabel,
   stockLabel,
   stockTone
 } from '../../core/product-display';
@@ -191,12 +192,14 @@ import {
       }
 
       .stock {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: var(--space-1);
+        gap: var(--space-2);
+        min-height: 1.25rem;
         font-size: var(--font-caption);
         font-weight: 600;
         color: var(--color-text-muted);
+        white-space: nowrap;
       }
 
       .stock__dot {
@@ -236,6 +239,7 @@ export class ProductCardComponent {
   protected readonly hasRating = computed(() => this.product().rating !== undefined && this.product().rating !== null);
   protected readonly stockTone = computed(() => stockTone(this.product().stock));
   protected readonly stockText = computed(() => stockLabel(this.product().stock));
+  protected readonly humanCategory = computed(() => humanizeLabel(this.product().category));
   protected readonly isOutOfStock = computed(
     () => this.stockTone() === 'out' || (this.product().stock ?? 0) <= 0
   );
