@@ -66,7 +66,7 @@
                     [checked]="true"
                     (change)="toggleTag(facet.tag)"
                   />
-                  <span class="combo__row-tag">{{ facet.tag }}</span>
+                  <span class="combo__row-tag" [title]="facet.tag">{{ facet.tag }}</span>
                   <span class="combo__row-count">{{ facet.count }}</span>
                 </label>
               }
@@ -82,7 +82,7 @@
                     [checked]="false"
                     (change)="toggleTag(facet.tag)"
                   />
-                  <span class="combo__row-tag">{{ facet.tag }}</span>
+                  <span class="combo__row-tag" [title]="facet.tag">{{ facet.tag }}</span>
                   <span class="combo__row-count">{{ facet.count }}</span>
                 </label>
               }
