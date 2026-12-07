@@ -1,8 +1,11 @@
 # NOVA Store
 
-Tienda en línea de demostración construida con **Angular** como prueba técnica. La aplicación muestra un catálogo de productos obtenidos de [dummyjson.com](https://dummyjson.com/products) (imagen, nombre y precio), con búsqueda por nombre y vista de detalle. La interfaz está íntegramente en español y es totalmente responsive (escritorio y móvil).
+Tienda en línea de demostración construida con **Angular 19** como prueba técnica. La aplicación consume la API pública [dummyjson.com/products](https://dummyjson.com/products) y ofrece catálogo con búsqueda por nombre y paginación, más vista de detalle de producto. La interfaz está íntegramente en español y es responsive de 320 px a escritorio.
 
-Esta entrega corresponde a la **base del proyecto**: estructura Angular con componentes standalone, sistema de diseño (tokens), shell de la aplicación (cabecera, contenido y pie), y rutas preparadas para el catálogo y el detalle de producto.
+Todo el estado vive en el cliente: no hay backend, autenticación ni base de datos.
+
+- Demo: <https://nova.shiregrin.co>
+- Repositorio: <https://gitea.shiregrin.co/ShireGrin/nova-store>
 
 ## Requisitos
 
@@ -24,9 +27,17 @@ src/
   app/
     app.ts                      # shell: cabecera, main y pie
     app.routes.ts               # rutas: / y /producto/:id
+    components/
+      page-header/              # cabecera de página reutilizable (eyebrow, título, lead)
+      product-card/             # tarjeta de producto (imagen, nombre, precio)
+      catalog-pagination/       # barra de paginación reutilizada arriba y abajo
+    core/
+      product.model.ts          # modelo Product
+      products.service.ts       # HttpClient + dummyjson (catálogo completo)
+      format-price.ts           # formato de precio compartido
     pages/
-      catalog/                  # vista de catálogo (placeholder)
-      product-detail/           # vista de detalle (placeholder)
+      catalog/                  # catálogo: búsqueda + paginación
+      product-detail/           # detalle de producto
   styles/
     _tokens.scss                # tokens de diseño (colores, tipografía, espaciado...)
   styles.scss                   # estilos globales
@@ -48,21 +59,21 @@ Todos los colores se definen exclusivamente en `src/styles/_tokens.scss`.
 
 ## Decisiones de diseño
 
-- Se centralizó la identidad visual en tokens CSS para garantizar consistencia y facilitar cambios futuros.
-- El shell prioriza jerarquía clara y navegación sencilla, con cabecera fija y pie con lema de marca.
-- La tipografía escalable y los espacios en múltiplos de 4 mantienen ritmo visual en cualquier tamaño.
-- La accesibilidad se trata como parte del diseño: foco visible en color de acento y respeto por `prefers-reduced-motion`.
-- El layout fluido evita el desbordamiento horizontal desde 360 px hasta escritorio.
+- La identidad visual se centraliza en tokens CSS: ningún color, espacio o radio se escribe fuera de `_tokens.scss`, de modo que la paleta exigida no puede desviarse.
+- La rejilla es fluida (`auto-fill`) pero se limita a 4 columnas: tarjetas de ~264 px con filas siempre completas para 12, 24 y 48 productos por página.
+- Búsqueda y paginación son locales sobre el catálogo ya cargado (194 productos): respuesta instantánea sin llamadas por pulsación, insensible a mayúsculas y tildes.
+- Componentes standalone con estado por señales y `OnPush`, sin librerías de UI: tarjeta, paginación y cabecera se reutilizan en lugar de duplicarse.
+- La accesibilidad forma parte del diseño: landmarks, foco visible en acento, `aria-live` para resultados y respeto por `prefers-reduced-motion`.
 
 ## Accesibilidad
 
 - Landmarks semánticos: `header`, `nav`, `main` y `footer`.
 - Enlace "Saltar al contenido" y `:focus-visible` con contorno de acento.
-- Compatible con `prefers-reduced-motion`.
+- Estados de carga, error y sin resultados anunciados con `role="status"` / `role="alert"`.
+- Paginación con `aria-current="page"` y etiquetas accesibles.
 - Título de página y meta descripción en español.
+- Compatible con `prefers-reduced-motion`.
 
-## Próximos pasos
+## Despliegue
 
-- Consumo de `https://dummyjson.com/products` para el catálogo.
-- Buscador por nombre y parrilla de productos responsive.
-- Vista de detalle con imagen, nombre, precio y descripción reales.
+La aplicación se publica automáticamente al integrar cambios en `main`: el pipeline de GoCD compila con `ng build` y sincroniza `dist/nova-store/browser` por SSH al servidor que sirve <https://nova.shiregrin.co>.
