@@ -189,6 +189,9 @@ export class CatalogFiltersComponent {
 
   protected onSortSelect(event: Event): void {
     const value = (event.target as HTMLSelectElement).value as SortKey;
+    if (value === this.sortKey()) {
+      return;
+    }
     this.sortChange.emit(value);
   }
 
