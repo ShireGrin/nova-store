@@ -1,0 +1,37 @@
+<div class="filters">
+  <fieldset class="filters__tags">
+    <legend class="filters__legend">Filtrar por etiqueta</legend>
+    <div class="filters__chips">
+      @for (tag of availableTags(); track tag) {
+        <button
+          type="button"
+          class="chip"
+          [class.chip--active]="isSelected(tag)"
+          [attr.aria-pressed]="isSelected(tag)"
+          (click)="toggleTag(tag)"
+        >
+          {{ tag }}
+        </button>
+      }
+    </div>
+    @if (selectedTags().length > 0 || sortKey() !== 'relevance') {
+      <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
+    }
+  </fieldset>
+
+  <div class="filters__sort">
+    <label class="filters__label" for="catalog-sort">Ordenar por</label>
+    <select
+      id="catalog-sort"
+      class="filters__select"
+      [value]="sortKey()"
+      (change)="onSortSelect($event)"
+    >
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+
+  <p class="sr-only" aria-live="polite">{{ resultCount() }} productos</p>
+</div>

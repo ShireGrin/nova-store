@@ -22,6 +22,11 @@ export function discountedPrice(price: number, discountPercentage?: number): num
   return price * (1 - discountPercentage / 100);
 }
 
+export function effectivePrice(price: number, discountPercentage?: number): number {
+  const discounted = discountedPrice(price, discountPercentage);
+  return discounted === null ? price : discounted;
+}
+
 export function ratingString(rating?: number): string {
   if (rating === undefined || rating === null || !Number.isFinite(rating)) {
     return '';

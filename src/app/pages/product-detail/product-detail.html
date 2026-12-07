@@ -82,7 +82,11 @@
           </div>
 
           @if (showStock()) {
-            <span class="stock-pill" [class]="'stock-pill--' + stockTone()">
+            <span
+              class="stock-pill"
+              [class.stock-pill--low]="stockTone() === 'low'"
+              [class.stock-pill--out]="stockTone() === 'out'"
+            >
               <span class="stock-pill__dot" aria-hidden="true"></span>
               {{ stockText() }}
             </span>

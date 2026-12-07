@@ -24,6 +24,16 @@
     </div>
   </div>
 
+  <nova-catalog-filters
+    [availableTags]="availableTags()"
+    [selectedTags]="selectedTags()"
+    [sortKey]="sortKey()"
+    [resultCount]="filtered().length"
+    (tagsChange)="onTagsChange($event)"
+    (sortChange)="onSortChange($event)"
+    (clearFilters)="resetFilters()"
+  ></nova-catalog-filters>
+
   @if (loading()) {
     <div class="grid" role="status">
       <span class="sr-only">Cargando catálogo…</span>
@@ -37,9 +47,9 @@
       <button type="button" class="state__action" (click)="load()">Reintentar</button>
     </div>
   } @else if (filtered().length === 0) {
-    <div class="state">
-      <p>No encontramos productos para «{{ query() }}».</p>
-      <button type="button" class="state__action" (click)="clearQuery()">Limpiar búsqueda</button>
+    <div class="state" role="status" aria-live="polite">
+      <p>No encontramos productos con los filtros seleccionados.</p>
+      <button type="button" class="state__action" (click)="resetFilters()">Limpiar búsqueda y filtros</button>
     </div>
   } @else {
     <p class="sr-only" aria-live="polite">{{ rangeLabel() }}</p>

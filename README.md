@@ -30,6 +30,7 @@ src/
     components/
       page-header/              # cabecera de página reutilizable (eyebrow, título, lead)
       product-card/             # tarjeta (descuento, marca, estrellas, precio, stock)
+      catalog-filters/          # barra de filtros por etiqueta y ordenamiento
       catalog-pagination/       # barra de paginación reutilizada arriba y abajo
     core/
       product.model.ts          # modelo Product (campos dummyjson opcionales)
@@ -62,7 +63,7 @@ Todos los colores se definen exclusivamente en `src/styles/_tokens.scss`.
 
 - La identidad visual se centraliza en tokens CSS: ningún color, espacio o radio se escribe fuera de `_tokens.scss`, de modo que la paleta exigida no puede desviarse.
 - La rejilla es fluida (`auto-fill`) pero se limita a 4 columnas: tarjetas de ~264 px con filas siempre completas para 12, 24 y 48 productos por página.
-- Búsqueda y paginación son locales sobre el catálogo ya cargado (194 productos): respuesta instantánea sin llamadas por pulsación, insensible a mayúsculas y tildes.
+- Búsqueda, filtros por etiqueta y ordenamiento son locales sobre el catálogo ya cargado (194 productos): respuesta instantánea sin llamadas por pulsación, insensible a mayúsculas y tildes.
 - Componentes standalone con estado por señales y `OnPush`, sin librerías de UI: tarjeta, paginación y cabecera se reutilizan en lugar de duplicarse.
 - La accesibilidad forma parte del diseño: landmarks, foco visible en acento, `aria-live` para resultados y respeto por `prefers-reduced-motion`.
 
