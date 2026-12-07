@@ -10,6 +10,7 @@ import {
   viewChild
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { humanizeLabel } from '../../core/product-display';
 
 export type SortKey =
   | 'relevance'
@@ -78,8 +79,12 @@ function normalize(value: string): string {
     min-width: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     gap: var(--space-2);
+  }
+
+  .filters__tags .filters__clear {
+    align-self: flex-end;
   }
 
   .filters__tags .combo {
@@ -164,8 +169,8 @@ function normalize(value: string): string {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--space-5);
-    height: var(--space-5);
+    min-width: 1.5rem;
+    min-height: 1.5rem;
     padding: 0;
     border: none;
     border-radius: var(--radius-pill);
@@ -212,13 +217,14 @@ function normalize(value: string): string {
         white-space: nowrap;
       }
 
-      .chip__remove {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: var(--space-4);
-        height: var(--space-4);
-        padding: 0;
+  .chip__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;
+    padding: 0;
         border: none;
         border-radius: var(--radius-pill);
         background: transparent;
@@ -371,18 +377,19 @@ function normalize(value: string): string {
       }
 
       .filters__clear {
-        padding: var(--space-2) var(--space-3);
-        border: 1px solid var(--color-primary);
-        border-radius: var(--radius-sm);
-        background: var(--color-white);
+        padding: var(--space-1) 0;
+        border: none;
+        background: none;
         color: var(--color-primary);
         font-size: var(--font-caption);
         font-weight: 700;
+        text-decoration: none;
         cursor: pointer;
       }
 
-      .filters__clear:hover {
-        background: var(--color-primary-soft);
+      .filters__clear:hover,
+      .filters__clear:focus-visible {
+        text-decoration: underline;
       }
 
       @media (max-width: 768px) {
@@ -446,6 +453,10 @@ export class CatalogFiltersComponent {
   });
 
   protected readonly overflowCount = computed<number>(() => Math.max(0, this.selectedTags().length - MAX_CHIPS));
+
+  protected humanize(value?: string): string {
+    return humanizeLabel(value);
+  }
 
   protected readonly selectedFacets = computed<TagFacet[]>(() => {
     const term = normalize(this.search());

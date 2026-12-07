@@ -28,15 +28,11 @@
           }
         </div>
 
-        @if (selectedTags().length > 0 || sortKey() !== 'relevance' || hasOtherFilters()) {
-          <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
-        }
-
         @if (selectedChips().length > 0) {
           <div class="combo__chips">
             @for (facet of selectedChips(); track facet.tag) {
               <span class="chip">
-                <span class="chip__text">{{ facet.tag }}</span>
+                <span class="chip__text">{{ humanize(facet.tag) }}</span>
                 <button
                   type="button"
                   class="chip__remove"
@@ -49,6 +45,10 @@
               <span class="combo__overflow">(+{{ overflowCount() }})</span>
             }
           </div>
+        }
+
+        @if (selectedTags().length > 0 || sortKey() !== 'relevance' || hasOtherFilters()) {
+          <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
         }
       </div>
 
@@ -80,7 +80,7 @@
                     [checked]="true"
                     (change)="toggleTag(facet.tag)"
                   />
-                  <span class="combo__row-tag" [title]="facet.tag">{{ facet.tag }}</span>
+                  <span class="combo__row-tag" [title]="facet.tag">{{ humanize(facet.tag) }}</span>
                   <span class="combo__row-count">{{ facet.count }}</span>
                 </label>
               }
@@ -96,7 +96,7 @@
                     [checked]="false"
                     (change)="toggleTag(facet.tag)"
                   />
-                  <span class="combo__row-tag" [title]="facet.tag">{{ facet.tag }}</span>
+                  <span class="combo__row-tag" [title]="facet.tag">{{ humanize(facet.tag) }}</span>
                   <span class="combo__row-count">{{ facet.count }}</span>
                 </label>
               }
