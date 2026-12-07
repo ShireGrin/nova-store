@@ -91,7 +91,6 @@ function normalize(value: string): string {
       }
 
       .combo {
-        position: relative;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -208,7 +207,8 @@ function normalize(value: string): string {
         left: 0;
         z-index: 20;
         width: min(100%, 360px);
-        max-width: 100%;
+        min-width: min(300px, calc(100vw - 2 * var(--space-4)));
+        max-width: calc(100vw - 2 * var(--space-4));
         display: flex;
         flex-direction: column;
         background: var(--color-white);
@@ -231,6 +231,8 @@ function normalize(value: string): string {
       }
 
       .combo__search {
+        box-sizing: border-box;
+        min-width: 0;
         width: 100%;
         padding: var(--space-2) var(--space-3);
         border: none;
@@ -252,7 +254,7 @@ function normalize(value: string): string {
       }
 
       .combo__scroll {
-        max-height: 320px;
+        max-height: min(320px, 45vh);
         overflow-y: auto;
         padding: var(--space-1) 0;
       }
@@ -359,6 +361,7 @@ function normalize(value: string): string {
 
         .combo__panel {
           width: 100%;
+          min-width: 0;
         }
       }
 
