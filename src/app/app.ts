@@ -69,6 +69,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
       img.brand-logo {
         display: block;
+        width: auto;
+        height: 40px;
+        border-radius: 0;
         object-fit: contain;
       }
 
@@ -137,6 +140,10 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
         .brand-wordmark {
           font-size: 1rem;
+        }
+
+        img.brand-logo {
+          height: 32px;
         }
 
         .site-main {

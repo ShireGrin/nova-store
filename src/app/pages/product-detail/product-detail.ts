@@ -14,6 +14,7 @@ import { Product } from '../../core/product.model';
 import { ProductsService } from '../../core/products.service';
 import { formatPrice } from '../../core/format-price';
 import {
+  discountedPrice,
   discountLabel,
   formatDateEsMx,
   formatDimensions,
@@ -64,6 +65,14 @@ export class ProductDetailPage {
   });
 
   readonly discount = computed(() => discountLabel(this.product()?.discountPercentage));
+  readonly discounted = computed(() => {
+    const current = this.product();
+    if (!current) {
+      return null;
+    }
+    const value = discountedPrice(current.price, current.discountPercentage);
+    return value === null ? null : formatPrice(value);
+  });
   readonly ratingText = computed(() => ratingString(this.product()?.rating));
   readonly ratingFill = computed(() => ratingFillPercent(this.product()?.rating));
   readonly hasRating = computed(() => {

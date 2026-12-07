@@ -19,7 +19,16 @@
         <span class="rating__value">{{ ratingText() }}</span>
       </div>
     }
-    <span class="price">{{ formattedPrice() }}</span>
+    @if (discounted(); as newPrice) {
+      <span class="price-group">
+        <span class="price">{{ newPrice }}</span>
+        <del class="price-original">
+          <span class="sr-only">Precio original: </span>{{ formattedPrice() }}
+        </del>
+      </span>
+    } @else {
+      <span class="price">{{ formattedPrice() }}</span>
+    }
     @if (showStock()) {
       <span class="stock" [class]="'stock--' + stockTone()">{{ stockText() }}</span>
     }

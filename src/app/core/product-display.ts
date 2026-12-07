@@ -9,6 +9,19 @@ export function discountLabel(discountPercentage?: number): string {
   return `−${rounded}%`;
 }
 
+export function discountedPrice(price: number, discountPercentage?: number): number | null {
+  if (!Number.isFinite(price)) {
+    return null;
+  }
+  if (discountPercentage === undefined || discountPercentage === null || !Number.isFinite(discountPercentage)) {
+    return null;
+  }
+  if (discountPercentage <= 0 || discountPercentage >= 100) {
+    return null;
+  }
+  return price * (1 - discountPercentage / 100);
+}
+
 export function ratingString(rating?: number): string {
   if (rating === undefined || rating === null || !Number.isFinite(rating)) {
     return '';
