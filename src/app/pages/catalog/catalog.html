@@ -29,6 +29,7 @@
     [selectedTags]="selectedTags()"
     [sortKey]="sortKey()"
     [resultCount]="filtered().length"
+    [hasOtherFilters]="query().trim().length > 0 || pageSize() !== 12"
     (tagsChange)="onTagsChange($event)"
     (sortChange)="onSortChange($event)"
     (clearFilters)="resetFilters()"
