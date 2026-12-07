@@ -162,6 +162,13 @@ h1 {
   margin: 0;
 }
 
+.detail-price-original {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+  font-size: var(--font-h3);
+  font-weight: 500;
+}
+
 .discount-chip {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-pill);

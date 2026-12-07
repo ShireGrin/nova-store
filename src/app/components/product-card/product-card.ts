@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Product } from '../../core/product.model';
 import { formatPrice } from '../../core/format-price';
 import {
+  discountedPrice,
   discountLabel,
   ratingFillPercent,
   ratingString,
@@ -119,9 +120,23 @@ import {
         color: var(--color-accent);
       }
 
+      .price-group {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+
       .price {
         font-weight: 700;
         color: var(--color-primary);
+      }
+
+      .price-original {
+        text-decoration: line-through;
+        color: var(--color-text-muted);
+        font-size: var(--font-caption);
+        font-weight: 500;
       }
 
       .stock {
@@ -154,6 +169,10 @@ export class ProductCardComponent {
 
   protected readonly formattedPrice = computed(() => formatPrice(this.product().price));
   protected readonly discount = computed(() => discountLabel(this.product().discountPercentage));
+  protected readonly discounted = computed(() => {
+    const value = discountedPrice(this.product().price, this.product().discountPercentage);
+    return value === null ? null : formatPrice(value);
+  });
   protected readonly ratingText = computed(() => ratingString(this.product().rating));
   protected readonly ratingFill = computed(() => ratingFillPercent(this.product().rating));
   protected readonly hasRating = computed(() => this.product().rating !== undefined && this.product().rating !== null);

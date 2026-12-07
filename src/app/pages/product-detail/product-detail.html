@@ -68,7 +68,14 @@
           }
 
           <div class="detail-price-row">
-            <p class="detail-price">{{ formattedPrice() }}</p>
+            @if (discounted(); as newPrice) {
+              <p class="detail-price">{{ newPrice }}</p>
+              <del class="detail-price-original">
+                <span class="sr-only">Precio original: </span>{{ formattedPrice() }}
+              </del>
+            } @else {
+              <p class="detail-price">{{ formattedPrice() }}</p>
+            }
             @if (discount(); as chip) {
               <span class="discount-chip">{{ chip }}</span>
             }
