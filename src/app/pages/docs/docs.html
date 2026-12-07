@@ -9,7 +9,7 @@
   <ul class="toc__list">
     @for (section of sections; track section.id) {
       <li>
-        <a [href]="'#' + section.id">{{ section.label }}</a>
+        <a routerLink="/documentacion" [fragment]="section.id">{{ section.label }}</a>
       </li>
     }
   </ul>
@@ -100,9 +100,4 @@
   <p>{{ deployment }}</p>
 </section>
 
-<p class="docs-source">
-  Esta página reproduce el contenido del README del repositorio.
-  <a [href]="readmeUrl" target="_blank" rel="noopener noreferrer">
-    Ver README<span class="external" aria-hidden="true">↗</span>
-  </a>
-</p>
+<p class="docs-source">Esta página reproduce el contenido del README del repositorio.</p>
