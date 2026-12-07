@@ -42,11 +42,27 @@
       <button type="button" class="state__action" (click)="clearQuery()">Limpiar búsqueda</button>
     </div>
   } @else {
-    <p class="sr-only" aria-live="polite">{{ filtered().length }} productos</p>
-    <div class="grid">
-      @for (product of filtered(); track product.id) {
+    <p class="sr-only" aria-live="polite">{{ rangeLabel() }}</p>
+    <nova-catalog-pagination
+      [page]="page()"
+      [pageCount]="pageCount()"
+      [pageSize]="pageSize()"
+      [total]="filtered().length"
+      (pageChange)="onPageChange($event)"
+      (sizeChange)="onPageSizeChange($event)"
+    ></nova-catalog-pagination>
+    <div class="grid" #grid>
+      @for (product of paged(); track product.id) {
         <nova-product-card [product]="product"></nova-product-card>
       }
     </div>
+    <nova-catalog-pagination
+      [page]="page()"
+      [pageCount]="pageCount()"
+      [pageSize]="pageSize()"
+      [total]="filtered().length"
+      (pageChange)="onPageChange($event)"
+      (sizeChange)="onPageSizeChange($event)"
+    ></nova-catalog-pagination>
   }
 </section>

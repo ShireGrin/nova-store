@@ -10,6 +10,7 @@ import {
   viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CatalogPaginationComponent } from '../../components/catalog-pagination/catalog-pagination';
 import { PageHeaderComponent } from '../../components/page-header/page-header';
 import { ProductCardComponent } from '../../components/product-card/product-card';
 import { Product } from '../../core/product.model';
@@ -26,7 +27,7 @@ function normalize(value: string): string {
 @Component({
   selector: 'nova-catalog',
   standalone: true,
-  imports: [PageHeaderComponent, ProductCardComponent],
+  imports: [PageHeaderComponent, ProductCardComponent, CatalogPaginationComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalog.html',
   styles: [
@@ -165,11 +166,14 @@ export class CatalogPage implements OnInit {
   private readonly productsService = inject(ProductsService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly gridRef = viewChild<ElementRef<HTMLElement>>('grid');
 
   protected readonly products = signal<Product[]>([]);
   protected readonly loading = signal<boolean>(true);
   protected readonly error = signal<boolean>(false);
   protected readonly query = signal<string>('');
+  protected readonly pageSize = signal<number>(12);
+  protected readonly page = signal<number>(1);
 
   protected readonly skeletons = Array.from({ length: 8 }, (_, i) => i);
   protected readonly filtered = computed<Product[]>(() => {
@@ -179,6 +183,25 @@ export class CatalogPage implements OnInit {
       return list;
     }
     return list.filter((product) => normalize(product.title).includes(term));
+  });
+
+  protected readonly pageCount = computed<number>(() =>
+    Math.max(1, Math.ceil(this.filtered().length / this.pageSize()))
+  );
+
+  protected readonly paged = computed<Product[]>(() => {
+    const size = this.pageSize();
+    const start = (this.page() - 1) * size;
+    return this.filtered().slice(start, start + size);
+  });
+
+  protected readonly rangeLabel = computed<string>(() => {
+    const total = this.filtered().length;
+    const size = this.pageSize();
+    const current = Math.min(Math.max(1, this.page()), this.pageCount());
+    const first = total === 0 ? 0 : (current - 1) * size + 1;
+    const last = Math.min(current * size, total);
+    return `Mostrando ${first}\u2013${last} de ${total}`;
   });
 
   ngOnInit(): void {
@@ -207,10 +230,32 @@ export class CatalogPage implements OnInit {
   protected onQueryInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.query.set(value);
+    this.page.set(1);
   }
 
   protected clearQuery(): void {
     this.query.set('');
+    this.page.set(1);
     this.searchInput()?.nativeElement.focus();
+  }
+
+  protected onPageChange(page: number): void {
+    this.page.set(page);
+    this.scrollGridIntoView();
+  }
+
+  protected onPageSizeChange(size: number): void {
+    this.pageSize.set(size);
+    this.page.set(1);
+    this.scrollGridIntoView();
+  }
+
+  private scrollGridIntoView(): void {
+    const grid = this.gridRef()?.nativeElement;
+    if (!grid) {
+      return;
+    }
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+    grid.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 }
