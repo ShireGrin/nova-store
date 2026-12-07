@@ -6,43 +6,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-    <header class="site-header" role="banner">
-      <div class="container header-inner">
-        <a class="brand" routerLink="/" aria-label="NOVA Store, ir al inicio">
-          <svg class="brand-logo" viewBox="0 0 40 40" role="img" aria-label="NOVA Store">
-            <defs>
-              <linearGradient id="nova-mark" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2f8a9d" />
-                <stop offset="1" stop-color="#0f4d5a" />
-              </linearGradient>
-            </defs>
-            <rect width="40" height="40" rx="10" fill="url(#nova-mark)" />
-            <path d="M12 28V12h3.5l8.9 10.7V12H28v16h-3.5l-8.9-10.7V28z" fill="#ffffff" />
-          </svg>
-          <span class="brand-wordmark">NOVA STORE</span>
-        </a>
-        <nav class="site-nav" aria-label="Navegación principal">
-          <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="contenido" class="site-main" role="main">
-      <div class="container">
-        <router-outlet />
-      </div>
-    </main>
-
-    <footer class="site-footer" role="contentinfo">
-      <div class="container footer-inner">
-        <p class="footer-tagline">NOVA Store — Productos que inspiran tu día a día.</p>
-        <p class="footer-caption">© {{ year }} NOVA Store. Demostración técnica.</p>
-      </div>
-    </footer>
-  `,
+  templateUrl: './app.html',
   styles: [
     `
       :host {
