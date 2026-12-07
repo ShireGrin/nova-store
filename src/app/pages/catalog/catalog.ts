@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   OnInit,
   computed,
@@ -35,6 +36,11 @@ function normalize(value: string): string {
       }
 
       .catalog-hero {
+        display: block;
+      }
+
+      .catalog-hero app-page-header {
+        display: block;
         max-width: 720px;
       }
 
@@ -65,6 +71,12 @@ function normalize(value: string): string {
       .search__input:focus {
         outline: 2px solid var(--color-secondary);
         outline-offset: 1px;
+      }
+
+      /* Keep the custom clear button as the only visible one (WebKit draws its own). */
+      .search__input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
       }
 
       .search__clear {
@@ -151,6 +163,7 @@ function normalize(value: string): string {
 })
 export class CatalogPage implements OnInit {
   private readonly productsService = inject(ProductsService);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   protected readonly products = signal<Product[]>([]);
@@ -177,7 +190,7 @@ export class CatalogPage implements OnInit {
     this.error.set(false);
     this.productsService
       .getProducts()
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (products) => {
           this.products.set(products);
