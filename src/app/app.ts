@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -65,6 +65,11 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         width: 40px;
         height: 40px;
         border-radius: var(--radius-sm);
+      }
+
+      img.brand-logo {
+        display: block;
+        object-fit: contain;
       }
 
       .brand-wordmark {
@@ -143,4 +148,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 export class App {
   readonly year = new Date().getFullYear();
+  readonly logoFailed = signal(false);
+
+  onLogoError(): void {
+    this.logoFailed.set(true);
+  }
 }
