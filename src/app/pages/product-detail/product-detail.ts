@@ -1,84 +1,94 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PageHeaderComponent } from '../../components/page-header/page-header';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal
+} from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, map, of, switchMap } from 'rxjs';
+import { Product } from '../../core/product.model';
+import { ProductsService } from '../../core/products.service';
+import { formatPrice } from '../../core/format-price';
 
 @Component({
   selector: 'nova-product-detail',
   standalone: true,
-  imports: [RouterLink, PageHeaderComponent],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-detail.html',
-  styles: [
-    `
-      :host {
-        display: block;
-      }
-
-      .detail-shell {
-        max-width: 760px;
-      }
-
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        margin-bottom: var(--space-5);
-        font-weight: 600;
-        color: var(--color-secondary);
-      }
-
-      .back-link:hover {
-        color: var(--color-primary);
-      }
-
-      .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        font-size: var(--font-caption);
-        font-weight: 700;
-        color: var(--color-secondary);
-        margin-bottom: var(--space-3);
-      }
-
-      h1 {
-        font-size: var(--font-h1);
-        margin-bottom: var(--space-4);
-      }
-
-      .lead {
-        color: var(--color-text-muted);
-        margin-bottom: var(--space-6);
-      }
-
-      .detail-placeholder {
-        padding: var(--space-6);
-        background: var(--color-white);
-        border-radius: var(--radius-lg);
-        border: 1px dashed var(--color-secondary);
-        box-shadow: var(--shadow-sm);
-      }
-
-      .placeholder-title {
-        font-weight: 700;
-        color: var(--color-primary);
-        margin-bottom: var(--space-2);
-      }
-
-      .placeholder-text {
-        color: var(--color-text-muted);
-        font-size: var(--font-caption);
-      }
-
-      @media (max-width: 768px) {
-        .detail-placeholder {
-          padding: var(--space-5);
-        }
-      }
-    `
-  ]
+  styleUrl: './product-detail.scss'
 })
 export class ProductDetailPage {
-  private readonly route = inject(ActivatedRoute);
-  readonly id = this.route.snapshot.paramMap.get('id') ?? '';
-  readonly headerTitle = `Producto #${this.id}`;
+  private readonly productsService = inject(ProductsService);
+
+  readonly id = input.required<string>();
+
+  readonly product = signal<Product | null>(null);
+  readonly loading = signal(false);
+  readonly error = signal(false);
+  readonly notFound = signal(false);
+
+  readonly formattedPrice = computed(() => {
+    const current = this.product();
+    return current ? formatPrice(current.price) : '';
+  });
+
+  private reloadTrigger = signal(0);
+
+  private readonly numericId$ = toObservable(this.id).pipe(
+    map((raw) => Number(raw)),
+    map((value) => (Number.isInteger(value) && value > 0 ? value : null))
+  );
+
+  constructor() {
+    toObservable(this.reloadTrigger)
+      .pipe(
+        switchMap(() => this.numericId$),
+        switchMap((id) => {
+          this.product.set(null);
+          this.error.set(false);
+          this.notFound.set(false);
+
+          if (id === null) {
+            this.loading.set(false);
+            this.notFound.set(true);
+            return of(null);
+          }
+
+          this.loading.set(true);
+          return this.productsService.getProduct(id).pipe(
+            map((product) => ({ ok: true as const, product })),
+            catchError((err: unknown) => {
+              const isNotFound =
+                err instanceof HttpErrorResponse && err.status === 404;
+              return of({ ok: false as const, notFound: isNotFound });
+            })
+          );
+        }),
+        takeUntilDestroyed()
+      )
+      .subscribe((result) => {
+        this.loading.set(false);
+        if (result === null) {
+          return;
+        }
+        if (result.ok) {
+          this.product.set(result.product);
+          return;
+        }
+        if (result.notFound) {
+          this.notFound.set(true);
+        } else {
+          this.error.set(true);
+        }
+      });
+  }
+
+  retry(): void {
+    this.reloadTrigger.update((n) => n + 1);
+  }
 }
