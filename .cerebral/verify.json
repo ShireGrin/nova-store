@@ -1,0 +1,9 @@
+{
+  "exclusive": false,
+  "rules": [],
+  "stages": {
+    "validate": ["bash -c 'npm ci --no-audit --no-fund'"],
+    "build": ["bash -c 'npm run build'"]
+  },
+  "timeout_min": 20
+}

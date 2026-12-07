@@ -1,0 +1,54 @@
+// NOVA Store — Design tokens (única fuente de verdad de la paleta)
+:root {
+  // Paleta de marca
+  --color-primary: #174B5B;
+  --color-secondary: #329D9C;
+  --color-accent: #E8A23D;
+  --color-background: #F4F6F8;
+  --color-text: #263238;
+  --color-white: #FFFFFF;
+
+  // Derivados (transparencias sobre la paleta)
+  --color-primary-soft: rgba(23, 75, 91, 0.08);
+  --color-text-muted: rgba(38, 50, 56, 0.72);
+  --color-border: rgba(38, 50, 56, 0.12);
+
+  // Escala tipográfica
+  --font-display: clamp(2.5rem, 5vw + 1rem, 4rem);
+  --font-h1: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+  --font-h2: clamp(1.25rem, 1.2vw + 1rem, 1.75rem);
+  --font-body: 1rem;
+  --font-caption: 0.8125rem;
+  --line-tight: 1.15;
+  --line-normal: 1.6;
+
+  // Escala de espaciado
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  // Radios
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  // Sombras
+  --shadow-sm: 0 1px 2px rgba(38, 50, 56, 0.08);
+  --shadow-md: 0 4px 12px rgba(38, 50, 56, 0.10);
+  --shadow-lg: 0 12px 32px rgba(38, 50, 56, 0.14);
+
+  // Breakpoints (referencia; usar en media queries)
+  --bp-mobile: 360px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1440px;
+
+  // Layout
+  --max-width: 1200px;
+  --header-height: 72px;
+}
