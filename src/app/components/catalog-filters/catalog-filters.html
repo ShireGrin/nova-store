@@ -14,8 +14,8 @@
         </button>
       }
     </div>
-    @if (hasSelection()) {
-      <button type="button" class="filters__clear" (click)="clearFilters.emit()">Limpiar filtros</button>
+    @if (selectedTags().length > 0 || sortKey() !== 'relevance') {
+      <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
     }
   </fieldset>
 
@@ -25,7 +25,7 @@
       id="catalog-sort"
       class="filters__select"
       [value]="sortKey()"
-      (change)="onSortChange($event)"
+      (change)="onSortSelect($event)"
     >
       @for (option of sortOptions; track option.value) {
         <option [value]="option.value">{{ option.label }}</option>
