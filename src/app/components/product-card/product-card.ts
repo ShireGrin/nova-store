@@ -85,6 +85,23 @@ import {
         color: var(--color-secondary);
       }
 
+      .card__category {
+        align-self: flex-start;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--color-primary-soft);
+        color: var(--color-text);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: var(--font-caption);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       h3 {
         font-size: var(--font-body);
         line-height: var(--line-tight);

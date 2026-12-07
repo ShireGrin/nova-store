@@ -10,10 +10,12 @@ import {
   viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CatalogFiltersComponent, SORT_OPTIONS, SortKey } from '../../components/catalog-filters/catalog-filters';
 import { CatalogPaginationComponent } from '../../components/catalog-pagination/catalog-pagination';
 import { PageHeaderComponent } from '../../components/page-header/page-header';
 import { ProductCardComponent } from '../../components/product-card/product-card';
 import { Product } from '../../core/product.model';
+import { effectivePrice } from '../../core/product-display';
 import { ProductsService } from '../../core/products.service';
 
 function normalize(value: string): string {
@@ -27,7 +29,7 @@ function normalize(value: string): string {
 @Component({
   selector: 'nova-catalog',
   standalone: true,
-  imports: [PageHeaderComponent, ProductCardComponent, CatalogPaginationComponent],
+  imports: [PageHeaderComponent, ProductCardComponent, CatalogPaginationComponent, CatalogFiltersComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalog.html',
   styles: [
@@ -117,19 +119,6 @@ function normalize(value: string): string {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.55; }
       }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
       .state {
         padding: var(--space-6);
         text-align: center;
@@ -174,15 +163,42 @@ export class CatalogPage implements OnInit {
   protected readonly query = signal<string>('');
   protected readonly pageSize = signal<number>(12);
   protected readonly page = signal<number>(1);
+  protected readonly selectedTags = signal<string[]>([]);
+  protected readonly sortKey = signal<SortKey>('relevance');
+  protected readonly sortOptions = SORT_OPTIONS;
+
+  protected readonly availableTags = computed<string[]>(() => {
+    const seen = new Map<string, string>();
+    for (const product of this.products()) {
+      for (const raw of product.tags ?? []) {
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          continue;
+        }
+        const key = trimmed.toLowerCase();
+        if (!seen.has(key)) {
+          seen.set(key, key);
+        }
+      }
+    }
+    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'es'));
+  });
 
   protected readonly skeletons = Array.from({ length: 8 }, (_, i) => i);
   protected readonly filtered = computed<Product[]>(() => {
     const term = normalize(this.query());
-    const list = this.products();
-    if (!term) {
-      return list;
+    const tags = this.selectedTags();
+    let list = this.products();
+    if (term) {
+      list = list.filter((product) => normalize(product.title).includes(term));
     }
-    return list.filter((product) => normalize(product.title).includes(term));
+    if (tags.length > 0) {
+      list = list.filter((product) => {
+        const productTags = (product.tags ?? []).map((tag) => tag.trim().toLowerCase());
+        return tags.some((tag) => productTags.includes(tag));
+      });
+    }
+    return this.applySort(list, this.sortKey());
   });
 
   protected readonly pageCount = computed<number>(() =>
@@ -237,6 +253,75 @@ export class CatalogPage implements OnInit {
     this.query.set('');
     this.page.set(1);
     this.searchInput()?.nativeElement.focus();
+  }
+
+  protected onTagsChange(tags: string[]): void {
+    this.selectedTags.set(tags);
+    this.page.set(1);
+  }
+
+  protected onSortChange(key: SortKey): void {
+    this.sortKey.set(key);
+    this.page.set(1);
+  }
+
+  protected resetFilters(): void {
+    this.query.set('');
+    this.selectedTags.set([]);
+    this.page.set(1);
+  }
+
+  private applySort(list: Product[], key: SortKey): Product[] {
+    const sorted = list.slice();
+    const tie = (a: Product, b: Product) => a.id - b.id;
+    const missingLast = (aVal: number | undefined, bVal: number | undefined, dir: 1 | -1) => {
+      const aMissing = aVal === undefined || aVal === null || !Number.isFinite(aVal);
+      const bMissing = bVal === undefined || bVal === null || !Number.isFinite(bVal);
+      if (aMissing && bMissing) {
+        return 0;
+      }
+      if (aMissing) {
+        return 1;
+      }
+      if (bMissing) {
+        return -1;
+      }
+      return dir * ((aVal as number) - (bVal as number));
+    };
+    switch (key) {
+      case 'price-asc':
+        sorted.sort((a, b) =>
+          missingLast(effectivePrice(a.price, a.discountPercentage), effectivePrice(b.price, b.discountPercentage), 1) ||
+          tie(a, b)
+        );
+        break;
+      case 'price-desc':
+        sorted.sort((a, b) =>
+          missingLast(effectivePrice(a.price, a.discountPercentage), effectivePrice(b.price, b.discountPercentage), -1) ||
+          tie(a, b)
+        );
+        break;
+      case 'rating-desc':
+        sorted.sort((a, b) => missingLast(a.rating, b.rating, -1) || tie(a, b));
+        break;
+      case 'rating-asc':
+        sorted.sort((a, b) => missingLast(a.rating, b.rating, 1) || tie(a, b));
+        break;
+      case 'stock-desc':
+        sorted.sort((a, b) => missingLast(a.stock, b.stock, -1) || tie(a, b));
+        break;
+      case 'stock-asc':
+        sorted.sort((a, b) => missingLast(a.stock, b.stock, 1) || tie(a, b));
+        break;
+      case 'reviews-desc':
+        sorted.sort((a, b) =>
+          missingLast(a.reviews?.length ?? 0, b.reviews?.length ?? 0, -1) || tie(a, b)
+        );
+        break;
+      default:
+        break;
+    }
+    return sorted;
   }
 
   protected onPageChange(page: number): void {
