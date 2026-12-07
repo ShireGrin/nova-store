@@ -11,5 +11,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/product-detail/product-detail').then((m) => m.ProductDetailPage),
     title: 'NOVA Store — Detalle de producto'
   },
+  {
+    path: 'documentacion',
+    loadComponent: () => import('./pages/docs/docs').then((m) => m.DocsPage),
+    title: 'NOVA Store — Documentación'
+  },
   { path: '**', redirectTo: '' }
 ];

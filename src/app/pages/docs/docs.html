@@ -1,0 +1,108 @@
+<app-page-header
+  eyebrow="Proyecto"
+  title="Documentación técnica"
+  lead="Demo construida con Angular 19 que consume dummyjson: catálogo, búsqueda, paginación y detalle de producto. Aquí se resume la documentación del repositorio."
+/>
+
+<nav class="toc" aria-label="Secciones de la documentación">
+  <h2 class="toc__title">Contenido</h2>
+  <ul class="toc__list">
+    @for (section of sections; track section.id) {
+      <li>
+        <a [href]="'#' + section.id">{{ section.label }}</a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<section class="docs-section" aria-labelledby="resumen">
+  <h2 id="resumen">Resumen</h2>
+  <p>{{ summary }}</p>
+</section>
+
+<section class="docs-section" aria-labelledby="enlaces">
+  <h2 id="enlaces">Enlaces</h2>
+  <ul class="link-list">
+    @for (link of links; track link.href) {
+      <li>
+        <a [href]="link.href" target="_blank" rel="noopener noreferrer">
+          {{ link.label }}<span class="external" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="docs-section" aria-labelledby="puesta-en-marcha">
+  <h2 id="puesta-en-marcha">Puesta en marcha</h2>
+  <p>Node.js 20 o superior (probado con Node 20 / Angular 19) y npm 10 o superior.</p>
+  <pre class="code"><code>@for (item of commands; track item.command) {
+{{ item.command }}     # {{ item.comment }}
+}</code></pre>
+</section>
+
+<section class="docs-section" aria-labelledby="estructura">
+  <h2 id="estructura">Estructura</h2>
+  <pre class="tree"><code>@for (line of structure; track $index) {
+{{ line }}
+}</code></pre>
+</section>
+
+<section class="docs-section" aria-labelledby="paleta">
+  <h2 id="paleta">Paleta de marca</h2>
+  <div class="table-scroll">
+    <table class="palette">
+      <caption class="sr-only">Tokens de la paleta de marca y su uso</caption>
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Color</th>
+          <th scope="col">Uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of palette; track entry.token) {
+          <tr>
+            <th scope="row"><code>{{ entry.token }}</code></th>
+            <td>
+              <span class="swatch" [style.background]="'var(' + entry.token + ')'" aria-hidden="true"></span>
+              <code>{{ entry.value }}</code>
+            </td>
+            <td>{{ entry.usage }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>Todos los colores se definen exclusivamente en <code>src/styles/_tokens.scss</code>.</p>
+</section>
+
+<section class="docs-section" aria-labelledby="decisiones">
+  <h2 id="decisiones">Decisiones de diseño</h2>
+  <ol class="decisions">
+    @for (decision of decisions; track $index) {
+      <li>{{ decision }}</li>
+    }
+  </ol>
+</section>
+
+<section class="docs-section" aria-labelledby="accesibilidad">
+  <h2 id="accesibilidad">Accesibilidad</h2>
+  <ul class="bullets">
+    @for (item of accessibility; track $index) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</section>
+
+<section class="docs-section" aria-labelledby="despliegue">
+  <h2 id="despliegue">Despliegue</h2>
+  <p>{{ deployment }}</p>
+</section>
+
+<p class="docs-source">
+  Esta página reproduce el contenido del README del repositorio.
+  <a [href]="readmeUrl" target="_blank" rel="noopener noreferrer">
+    Ver README<span class="external" aria-hidden="true">↗</span>
+  </a>
+</p>
