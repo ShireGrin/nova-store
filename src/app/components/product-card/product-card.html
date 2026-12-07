@@ -9,6 +9,9 @@
     @if (product().brand; as brand) {
       <p class="eyebrow">{{ brand }}</p>
     }
+    @if (product().category; as category) {
+      <p class="card__category">{{ category }}</p>
+    }
     <h3 class="card__title">{{ product().title }}</h3>
     @if (hasRating()) {
       <div class="rating" [attr.aria-label]="'Calificación ' + ratingText() + ' de 5'">
@@ -30,7 +33,12 @@
       <span class="price">{{ formattedPrice() }}</span>
     }
     @if (showStock()) {
-      <span class="stock" [class]="'stock--' + stockTone()">{{ stockText() }}</span>
+      <span
+        class="stock"
+        [class.stock--low]="stockTone() === 'low'"
+        [class.stock--out]="stockTone() === 'out'"
+        >{{ stockText() }}</span
+      >
     }
   </div>
 </a>
