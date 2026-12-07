@@ -5,7 +5,7 @@ Tienda en línea de demostración construida con **Angular 19** como prueba téc
 Todo el estado vive en el cliente: no hay backend, autenticación ni base de datos. El mismo contenido está disponible dentro de la aplicación en `/documentacion`.
 
 - Demo: <https://nova.shiregrin.co>
-- Repositorio: <https://gitea.shiregrin.co/ShireGrin/nova-store>
+- Repositorio: <https://github.com/ShireGrin/nova-store>
 
 ## Requisitos
 
@@ -80,4 +80,10 @@ Todos los colores se definen exclusivamente en `src/styles/_tokens.scss`.
 
 ## Despliegue
 
-La aplicación se publica automáticamente al integrar cambios en `main`: el pipeline de GoCD compila con `ng build` y sincroniza `dist/nova-store/browser` por SSH al servidor que sirve <https://nova.shiregrin.co>.
+La compilación de producción se genera con `npm run build`, que deja los artefactos en `dist/nova-store/browser`. Cada integración en `main` se publica automáticamente en <https://nova.shiregrin.co>. El repositorio de GitHub es un espejo de solo escritura de `main`.
+
+## Automatización del proyecto
+
+- `.cerebral/verify.json` declara el contrato de verificación: `npm ci`, `npm run build` y `scripts/check-asset-refs.sh`.
+- `.cerebral/deploy.json` es el descriptor interno de despliegue.
+- Ninguno de los dos archivos contiene credenciales.
