@@ -91,9 +91,9 @@ export function stockLabel(stock?: number): string {
     return 'Agotado';
   }
   if (tone === 'low') {
-    return `Pocas unidades (${stock})`;
+    return `Pocas unidades: ${stock}`;
   }
-  return 'Disponible';
+  return `${stock} disponibles`;
 }
 
 export function translatePolicy(text?: string): string {

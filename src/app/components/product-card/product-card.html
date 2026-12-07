@@ -22,23 +22,25 @@
         <span class="rating__value">{{ ratingText() }}</span>
       </div>
     }
-    @if (discounted(); as newPrice) {
-      <span class="price-group">
-        <span class="price">{{ newPrice }}</span>
-        <del class="price-original">
-          <span class="sr-only">Precio original: </span>{{ formattedPrice() }}
-        </del>
-      </span>
-    } @else {
-      <span class="price">{{ formattedPrice() }}</span>
-    }
-    @if (showStock()) {
+    <div class="price-row">
+      @if (discounted(); as newPrice) {
+        <span class="price-group">
+          <span class="price">{{ newPrice }}</span>
+          <del class="price-original">
+            <span class="sr-only">Precio original: </span>{{ formattedPrice() }}
+          </del>
+        </span>
+      } @else {
+        <span class="price">{{ formattedPrice() }}</span>
+      }
       <span
         class="stock"
         [class.stock--low]="stockTone() === 'low'"
         [class.stock--out]="stockTone() === 'out'"
-        >{{ stockText() }}</span
       >
-    }
+        <span class="stock__dot" aria-hidden="true"></span>
+        <span>{{ stockText() }}</span>
+      </span>
+    </div>
   </div>
 </a>

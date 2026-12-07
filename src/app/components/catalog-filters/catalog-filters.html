@@ -1,23 +1,103 @@
 <div class="filters">
-  <fieldset class="filters__tags">
-    <legend class="filters__legend">Filtrar por etiqueta</legend>
-    <div class="filters__chips">
-      @for (tag of availableTags(); track tag) {
+  <div class="filters__tags">
+    <div class="combo">
+      <div class="combo__control">
         <button
+          #trigger
           type="button"
-          class="chip"
-          [class.chip--active]="isSelected(tag)"
-          [attr.aria-pressed]="isSelected(tag)"
-          (click)="toggleTag(tag)"
+          class="combo__trigger"
+          [attr.aria-expanded]="open()"
+          aria-haspopup="dialog"
+          (click)="toggleOpen()"
+          (keydown)="onTriggerKeydown($event)"
         >
-          {{ tag }}
+          <span class="combo__trigger-label">Etiquetas</span>
+          @if (selectedCount() > 0) {
+            <span class="combo__badge">{{ selectedCount() }}</span>
+          }
+          <span class="combo__chevron" aria-hidden="true">▾</span>
         </button>
+
+        @if (selectedChips().length > 0) {
+          <div class="combo__chips">
+            @for (facet of selectedChips(); track facet.tag) {
+              <span class="chip">
+                <span class="chip__text">{{ facet.tag }}</span>
+                <button
+                  type="button"
+                  class="chip__remove"
+                  [attr.aria-label]="'Quitar ' + facet.tag"
+                  (click)="removeTag(facet.tag)"
+                >×</button>
+              </span>
+            }
+            @if (overflowCount() > 0) {
+              <span class="combo__overflow">(+{{ overflowCount() }})</span>
+            }
+          </div>
+        }
+      </div>
+
+      @if (open()) {
+        <div
+          class="combo__panel"
+          role="dialog"
+          aria-label="Filtrar por etiqueta"
+          (keydown)="onPanelKeydown($event)"
+        >
+          <input
+            #searchInput
+            type="search"
+            class="combo__search"
+            placeholder="Buscar etiqueta"
+            aria-label="Buscar etiqueta"
+            [value]="search()"
+            (input)="onSearchInput($event)"
+          />
+
+          <div class="combo__scroll">
+            @if (selectedFacets().length > 0) {
+              <p class="combo__group-label">Seleccionadas</p>
+              @for (facet of selectedFacets(); track facet.tag) {
+                <label class="combo__row">
+                  <input
+                    type="checkbox"
+                    class="combo__checkbox"
+                    [checked]="true"
+                    (change)="toggleTag(facet.tag)"
+                  />
+                  <span class="combo__row-tag">{{ facet.tag }}</span>
+                  <span class="combo__row-count">{{ facet.count }}</span>
+                </label>
+              }
+            }
+
+            <p class="combo__group-label">Todas</p>
+            @if (unselectedFacets().length > 0) {
+              @for (facet of unselectedFacets(); track facet.tag) {
+                <label class="combo__row">
+                  <input
+                    type="checkbox"
+                    class="combo__checkbox"
+                    [checked]="false"
+                    (change)="toggleTag(facet.tag)"
+                  />
+                  <span class="combo__row-tag">{{ facet.tag }}</span>
+                  <span class="combo__row-count">{{ facet.count }}</span>
+                </label>
+              }
+            } @else if (selectedFacets().length === 0) {
+              <p class="combo__empty">Sin resultados</p>
+            }
+          </div>
+        </div>
       }
     </div>
+
     @if (selectedTags().length > 0 || sortKey() !== 'relevance') {
       <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
     }
-  </fieldset>
+  </div>
 
   <div class="filters__sort">
     <label class="filters__label" for="catalog-sort">Ordenar por</label>
