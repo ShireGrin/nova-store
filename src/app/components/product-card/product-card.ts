@@ -2,6 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { Product } from '../../core/product.model';
 import { formatPrice } from '../../core/format-price';
+import {
+  discountLabel,
+  ratingFillPercent,
+  ratingString,
+  stockLabel,
+  stockTone
+} from '../../core/product-display';
 
 @Component({
   selector: 'nova-product-card',
@@ -34,6 +41,7 @@ import { formatPrice } from '../../core/format-price';
       }
 
       .card__media {
+        position: relative;
         width: 100%;
         aspect-ratio: 1 / 1;
         background: var(--color-background);
@@ -47,6 +55,19 @@ import { formatPrice } from '../../core/format-price';
         display: block;
       }
 
+      .badge-discount {
+        position: absolute;
+        top: var(--space-2);
+        left: var(--space-2);
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        color: var(--color-text);
+        font-size: var(--font-caption);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
       .card__body {
         display: flex;
         flex-direction: column;
@@ -54,16 +75,76 @@ import { formatPrice } from '../../core/format-price';
         padding: var(--space-4);
       }
 
+      .eyebrow {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: var(--font-caption);
+        font-weight: 700;
+        color: var(--color-secondary);
+      }
+
       h3 {
         font-size: var(--font-body);
         line-height: var(--line-tight);
         margin: 0;
         color: var(--color-text);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .rating {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--font-caption);
+        color: var(--color-text-muted);
+      }
+
+      .stars {
+        position: relative;
+        display: inline-block;
+        letter-spacing: 2px;
+        color: var(--color-star-empty);
+      }
+
+      .stars__fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        color: var(--color-accent);
       }
 
       .price {
         font-weight: 700;
         color: var(--color-primary);
+      }
+
+      .stock {
+        align-self: flex-start;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-pill);
+        font-size: var(--font-caption);
+        font-weight: 600;
+      }
+
+      .stock--low {
+        background: var(--color-accent-soft);
+        color: var(--color-text);
+      }
+
+      .stock--out {
+        background: var(--color-primary-soft);
+        color: var(--color-text-muted);
+      }
+
+      .rating__value {
+        font-weight: 600;
+        color: var(--color-text);
       }
     `
   ]
@@ -72,4 +153,14 @@ export class ProductCardComponent {
   readonly product = input.required<Product>();
 
   protected readonly formattedPrice = computed(() => formatPrice(this.product().price));
+  protected readonly discount = computed(() => discountLabel(this.product().discountPercentage));
+  protected readonly ratingText = computed(() => ratingString(this.product().rating));
+  protected readonly ratingFill = computed(() => ratingFillPercent(this.product().rating));
+  protected readonly hasRating = computed(() => this.product().rating !== undefined && this.product().rating !== null);
+  protected readonly stockTone = computed(() => stockTone(this.product().stock));
+  protected readonly stockText = computed(() => stockLabel(this.product().stock));
+  protected readonly showStock = computed(() => {
+    const tone = this.stockTone();
+    return tone === 'low' || tone === 'out';
+  });
 }

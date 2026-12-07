@@ -28,18 +28,121 @@
   } @else {
     @if (product(); as product) {
       <div class="detail-grid">
-        <figure class="detail-media">
-          <img
-            [src]="product.images?.[0] ?? product.thumbnail"
-            [alt]="product.title"
-            loading="lazy"
-          />
-        </figure>
+        <div class="detail-media-column">
+          <figure class="detail-media">
+            <img [src]="activeImage()" [alt]="product.title" loading="lazy" />
+          </figure>
+          @if (gallery().length > 1) {
+            <div class="gallery" role="group" aria-label="Galería de imágenes">
+              @for (image of gallery(); track image; let i = $index) {
+                <button
+                  type="button"
+                  class="gallery__thumb"
+                  [class.gallery__thumb--active]="selectedImage() === i"
+                  [attr.aria-pressed]="selectedImage() === i"
+                  [attr.aria-label]="'Ver imagen ' + (i + 1) + ' de ' + product.title"
+                  (click)="selectImage(i)"
+                >
+                  <img [src]="image" [alt]="product.title" loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
         <div class="detail-info">
-          <p class="detail-eyebrow">{{ product.category }}</p>
+          <p class="detail-eyebrow">{{ eyebrow() }}</p>
           <h1>{{ product.title }}</h1>
-          <p class="detail-price">{{ formattedPrice() }}</p>
+
+          @if (hasRating()) {
+            <div class="detail-rating" [attr.aria-label]="'Calificación ' + ratingText() + ' de 5'">
+              <span class="stars" aria-hidden="true">
+                <span class="stars__empty">★★★★★</span>
+                <span class="stars__fill" [style.width.%]="ratingFill()">★★★★★</span>
+              </span>
+              <span class="detail-rating__value">{{ ratingText() }}</span>
+              @if (reviewCount() > 0) {
+                <span class="detail-rating__count">({{ reviewCount() }} reseñas)</span>
+              }
+            </div>
+          }
+
+          <div class="detail-price-row">
+            <p class="detail-price">{{ formattedPrice() }}</p>
+            @if (discount(); as chip) {
+              <span class="discount-chip">{{ chip }}</span>
+            }
+          </div>
+
+          @if (showStock()) {
+            <span class="stock-pill" [class]="'stock-pill--' + stockTone()">
+              <span class="stock-pill__dot" aria-hidden="true"></span>
+              {{ stockText() }}
+            </span>
+          }
+
           <p class="detail-description">{{ product.description }}</p>
+
+          @if (product.tags && product.tags.length > 0) {
+            <ul class="tag-list" aria-label="Etiquetas">
+              @for (tag of product.tags; track tag) {
+                <li class="tag-chip">{{ tag }}</li>
+              }
+            </ul>
+          }
+
+          <h2 class="section-title">Ficha del producto</h2>
+          <dl class="spec-grid">
+            @if (product.sku) {
+              <div class="spec"><dt>SKU</dt><dd>{{ product.sku }}</dd></div>
+            }
+            @if (dimensionsText()) {
+              <div class="spec">
+                <dt>Dimensiones <span class="hint">ancho × alto × prof.</span></dt>
+                <dd>{{ dimensionsText() }}</dd>
+              </div>
+            }
+            @if (product.weight !== undefined && product.weight !== null) {
+              <div class="spec"><dt>Peso</dt><dd>{{ product.weight }}</dd></div>
+            }
+            @if (product.minimumOrderQuantity !== undefined && product.minimumOrderQuantity !== null) {
+              <div class="spec"><dt>Compra mínima</dt><dd>{{ product.minimumOrderQuantity }}</dd></div>
+            }
+            @if (warrantyText()) {
+              <div class="spec"><dt>Garantía</dt><dd>{{ warrantyText() }}</dd></div>
+            }
+            @if (shippingText()) {
+              <div class="spec"><dt>Envío</dt><dd>{{ shippingText() }}</dd></div>
+            }
+            @if (returnText()) {
+              <div class="spec"><dt>Devoluciones</dt><dd>{{ returnText() }}</dd></div>
+            }
+            @if (product.meta?.barcode) {
+              <div class="spec"><dt>Código de barras</dt><dd>{{ product.meta?.barcode }}</dd></div>
+            }
+            @if (updatedAtText()) {
+              <div class="spec"><dt>Actualizado</dt><dd>{{ updatedAtText() }}</dd></div>
+            }
+          </dl>
+
+          @if (product.reviews && product.reviews.length > 0) {
+            <h2 class="section-title">Reseñas de compradores</h2>
+            <ul class="review-list">
+              @for (review of product.reviews; track $index) {
+                <li class="review">
+                  <div class="review__head">
+                    <span class="stars stars--sm" aria-hidden="true">
+                      <span class="stars__empty">★★★★★</span>
+                      <span class="stars__fill" [style.width.%]="reviewFill(review.rating)">★★★★★</span>
+                    </span>
+                    <span class="review__author">{{ review.reviewerName }}</span>
+                    <span class="review__date">{{ reviewDate(review.date) }}</span>
+                  </div>
+                  <p class="review__comment">{{ review.comment }}</p>
+                </li>
+              }
+            </ul>
+          }
         </div>
       </div>
     }
