@@ -41,6 +41,33 @@ import {
         text-decoration: none;
       }
 
+      .card--out {
+        background: var(--color-background);
+      }
+
+      .card--out:hover {
+        box-shadow: var(--shadow-sm);
+        transform: none;
+      }
+
+      .card--out .card__media {
+        filter: grayscale(1);
+        opacity: 0.72;
+      }
+
+      .badge-out {
+        position: absolute;
+        bottom: var(--space-2);
+        left: var(--space-2);
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--color-text-muted);
+        color: var(--color-white);
+        font-size: var(--font-caption);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
       .card__media {
         position: relative;
         width: 100%;
@@ -209,4 +236,7 @@ export class ProductCardComponent {
   protected readonly hasRating = computed(() => this.product().rating !== undefined && this.product().rating !== null);
   protected readonly stockTone = computed(() => stockTone(this.product().stock));
   protected readonly stockText = computed(() => stockLabel(this.product().stock));
+  protected readonly isOutOfStock = computed(
+    () => this.stockTone() === 'out' || (this.product().stock ?? 0) <= 0
+  );
 }
