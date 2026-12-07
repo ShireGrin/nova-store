@@ -5,7 +5,7 @@ Tienda en línea de demostración construida con **Angular 19** como prueba téc
 Todo el estado vive en el cliente: no hay backend, autenticación ni base de datos. El mismo contenido está disponible dentro de la aplicación en `/documentacion`.
 
 - Demo: <https://nova.shiregrin.co>
-- Código fuente: <https://github.com/ShireGrin/nova-store>
+- Repositorio: <https://github.com/ShireGrin/nova-store>
 
 ## Requisitos
 

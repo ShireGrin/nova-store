@@ -19,6 +19,7 @@ export const PROJECT_SUMMARY: string =
 
 export const PROJECT_LINKS: readonly ProjectLink[] = [
   { label: 'Demo', href: 'https://nova.shiregrin.co' },
+  { label: 'Repositorio', href: 'https://github.com/ShireGrin/nova-store' },
   { label: 'API dummyjson', href: 'https://dummyjson.com/products' }
 ];
 
