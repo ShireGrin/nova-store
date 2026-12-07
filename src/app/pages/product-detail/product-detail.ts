@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PageHeaderComponent } from '../../components/page-header/page-header';
 
 @Component({
   selector: 'nova-product-detail',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-detail.html',
   styles: [
@@ -79,4 +80,5 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 export class ProductDetailPage {
   private readonly route = inject(ActivatedRoute);
   readonly id = this.route.snapshot.paramMap.get('id') ?? '';
+  readonly headerTitle = `Producto #${this.id}`;
 }

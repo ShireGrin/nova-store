@@ -3,14 +3,12 @@
     <span aria-hidden="true">←</span> Volver al catálogo
   </a>
 
-  <header class="detail-head">
-    <p class="eyebrow">Detalle de producto</p>
-    <h1>Producto #{{ id }}</h1>
-    <p class="lead">
-      Aquí verás la imagen, el nombre, el precio y la descripción del producto.
-      La información se cargará desde la API en la siguiente iteración.
-    </p>
-  </header>
+  <app-page-header
+    eyebrow="Detalle de producto"
+    [title]="headerTitle"
+    lead="Aquí verás la imagen, el nombre, el precio y la descripción del producto.
+      La información se cargará desde la API en la siguiente iteración."
+  ></app-page-header>
 
   <div class="detail-placeholder" role="status">
     <p class="placeholder-title">Vista en construcción</p>
