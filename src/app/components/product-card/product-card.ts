@@ -137,6 +137,13 @@ import {
         color: var(--color-accent);
       }
 
+      .price-row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+
       .price-group {
         display: flex;
         align-items: baseline;
@@ -157,21 +164,28 @@ import {
       }
 
       .stock {
-        align-self: flex-start;
-        padding: var(--space-1) var(--space-3);
-        border-radius: var(--radius-pill);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
         font-size: var(--font-caption);
         font-weight: 600;
-      }
-
-      .stock--low {
-        background: var(--color-accent-soft);
-        color: var(--color-text);
-      }
-
-      .stock--out {
-        background: var(--color-primary-soft);
         color: var(--color-text-muted);
+      }
+
+      .stock__dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        flex: 0 0 auto;
+        border-radius: var(--radius-pill);
+        background: var(--color-secondary);
+      }
+
+      .stock--low .stock__dot {
+        background: var(--color-accent);
+      }
+
+      .stock--out .stock__dot {
+        background: var(--color-text-muted);
       }
 
       .rating__value {
@@ -195,8 +209,4 @@ export class ProductCardComponent {
   protected readonly hasRating = computed(() => this.product().rating !== undefined && this.product().rating !== null);
   protected readonly stockTone = computed(() => stockTone(this.product().stock));
   protected readonly stockText = computed(() => stockLabel(this.product().stock));
-  protected readonly showStock = computed(() => {
-    const tone = this.stockTone();
-    return tone === 'low' || tone === 'out';
-  });
 }

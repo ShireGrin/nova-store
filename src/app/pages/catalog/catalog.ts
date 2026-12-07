@@ -10,7 +10,7 @@ import {
   viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CatalogFiltersComponent, SORT_OPTIONS, SortKey } from '../../components/catalog-filters/catalog-filters';
+import { CatalogFiltersComponent, SORT_OPTIONS, SortKey, TagFacet } from '../../components/catalog-filters/catalog-filters';
 import { CatalogPaginationComponent } from '../../components/catalog-pagination/catalog-pagination';
 import { PageHeaderComponent } from '../../components/page-header/page-header';
 import { ProductCardComponent } from '../../components/product-card/product-card';
@@ -167,21 +167,24 @@ export class CatalogPage implements OnInit {
   protected readonly sortKey = signal<SortKey>('relevance');
   protected readonly sortOptions = SORT_OPTIONS;
 
-  protected readonly availableTags = computed<string[]>(() => {
-    const seen = new Map<string, string>();
+  protected readonly availableTags = computed<TagFacet[]>(() => {
+    const counts = new Map<string, number>();
     for (const product of this.products()) {
+      const seen = new Set<string>();
       for (const raw of product.tags ?? []) {
         const trimmed = raw.trim();
         if (!trimmed) {
           continue;
         }
         const key = trimmed.toLowerCase();
-        if (!seen.has(key)) {
-          seen.set(key, key);
+        if (seen.has(key)) {
+          continue;
         }
+        seen.add(key);
+        counts.set(key, (counts.get(key) ?? 0) + 1);
       }
     }
-    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'es'));
+    return Array.from(counts, ([tag, count]) => ({ tag, count })).sort((a, b) => a.tag.localeCompare(b.tag, 'es'));
   });
 
   protected readonly skeletons = Array.from({ length: 8 }, (_, i) => i);
