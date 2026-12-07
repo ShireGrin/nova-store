@@ -1,6 +1,13 @@
 {
   "exclusive": false,
-  "rules": [],
+  "rules": [
+    {
+      "name": "asset-refs-exist",
+      "paths": ["src/", "public/", "scripts/check-asset-refs.sh", ".cerebral/verify.json"],
+      "cwd": ".",
+      "commands": [["bash", "scripts/check-asset-refs.sh"]]
+    }
+  ],
   "stages": {
     "validate": ["bash -c 'npm ci --no-audit --no-fund'"],
     "build": ["bash -c 'npm run build'"]
