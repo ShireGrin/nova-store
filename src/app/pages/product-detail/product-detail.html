@@ -3,17 +3,45 @@
     <span aria-hidden="true">←</span> Volver al catálogo
   </a>
 
-  <app-page-header
-    eyebrow="Detalle de producto"
-    [title]="headerTitle"
-    lead="Aquí verás la imagen, el nombre, el precio y la descripción del producto.
-      La información se cargará desde la API en la siguiente iteración."
-  ></app-page-header>
-
-  <div class="detail-placeholder" role="status">
-    <p class="placeholder-title">Vista en construcción</p>
-    <p class="placeholder-text">
-      El contenido detallado del producto llegará en la próxima entrega.
-    </p>
-  </div>
+  @if (loading()) {
+    <div class="detail-skeleton" role="status">
+      <span class="sr-only">Cargando producto…</span>
+      <div class="skeleton-media" aria-hidden="true"></div>
+      <div class="skeleton-body" aria-hidden="true">
+        <div class="skeleton-bar skeleton-bar--short"></div>
+        <div class="skeleton-bar"></div>
+        <div class="skeleton-bar skeleton-bar--long"></div>
+      </div>
+    </div>
+  } @else if (error()) {
+    <div class="detail-state" role="alert">
+      <p class="state-title">No pudimos cargar el producto.</p>
+      <button type="button" class="retry-button" (click)="retry()">Reintentar</button>
+    </div>
+  } @else if (notFound()) {
+    <div class="detail-state" role="status">
+      <p class="state-title">No encontramos este producto.</p>
+      <a class="back-link" routerLink="/">
+        <span aria-hidden="true">←</span> Volver al catálogo
+      </a>
+    </div>
+  } @else {
+    @if (product(); as product) {
+      <div class="detail-grid">
+        <figure class="detail-media">
+          <img
+            [src]="product.images?.[0] ?? product.thumbnail"
+            [alt]="product.title"
+            loading="lazy"
+          />
+        </figure>
+        <div class="detail-info">
+          <p class="detail-eyebrow">{{ product.category }}</p>
+          <h1>{{ product.title }}</h1>
+          <p class="detail-price">{{ formattedPrice() }}</p>
+          <p class="detail-description">{{ product.description }}</p>
+        </div>
+      </div>
+    }
+  }
 </section>
