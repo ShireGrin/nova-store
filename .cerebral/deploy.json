@@ -1,0 +1,1 @@
+{"kind": "static-ssh", "host": "orosa", "path": "/opt/nova", "source": "dist/nova-store/browser"}
