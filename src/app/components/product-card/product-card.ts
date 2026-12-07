@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '../../core/product.model';
+import { formatPrice } from '../../core/format-price';
 
 @Component({
   selector: 'nova-product-card',
@@ -70,11 +71,5 @@ import { Product } from '../../core/product.model';
 export class ProductCardComponent {
   readonly product = input.required<Product>();
 
-  protected readonly formattedPrice = computed(() =>
-    new Intl.NumberFormat('es-MX', {
-      style: 'currency',
-      currency: 'USD',
-      currencyDisplay: 'narrowSymbol'
-    }).format(this.product().price)
-  );
+  protected readonly formattedPrice = computed(() => formatPrice(this.product().price));
 }
