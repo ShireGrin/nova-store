@@ -1,9 +1,27 @@
 <a class="card" [routerLink]="['/producto', product().id]">
   <div class="card__media">
     <img [src]="product().thumbnail" [alt]="product().title" loading="lazy" />
+    @if (discount(); as label) {
+      <span class="badge-discount">{{ label }}</span>
+    }
   </div>
   <div class="card__body">
-    <h3>{{ product().title }}</h3>
+    @if (product().brand; as brand) {
+      <p class="eyebrow">{{ brand }}</p>
+    }
+    <h3 class="card__title">{{ product().title }}</h3>
+    @if (hasRating()) {
+      <div class="rating" [attr.aria-label]="'Calificación ' + ratingText() + ' de 5'">
+        <span class="stars" aria-hidden="true">
+          <span class="stars__empty">★★★★★</span>
+          <span class="stars__fill" [style.width.%]="ratingFill()">★★★★★</span>
+        </span>
+        <span class="rating__value">{{ ratingText() }}</span>
+      </div>
+    }
     <span class="price">{{ formattedPrice() }}</span>
+    @if (showStock()) {
+      <span class="stock" [class]="'stock--' + stockTone()">{{ stockText() }}</span>
+    }
   </div>
 </a>

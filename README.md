@@ -29,15 +29,16 @@ src/
     app.routes.ts               # rutas: / y /producto/:id
     components/
       page-header/              # cabecera de página reutilizable (eyebrow, título, lead)
-      product-card/             # tarjeta de producto (imagen, nombre, precio)
+      product-card/             # tarjeta (descuento, marca, estrellas, precio, stock)
       catalog-pagination/       # barra de paginación reutilizada arriba y abajo
     core/
-      product.model.ts          # modelo Product
+      product.model.ts          # modelo Product (campos dummyjson opcionales)
+      product-display.ts        # helpers puros (descuento, estrellas, stock, políticas)
       products.service.ts       # HttpClient + dummyjson (catálogo completo)
       format-price.ts           # formato de precio compartido
     pages/
       catalog/                  # catálogo: búsqueda + paginación
-      product-detail/           # detalle de producto
+      product-detail/           # detalle: galería, ficha del producto y reseñas
   styles/
     _tokens.scss                # tokens de diseño (colores, tipografía, espaciado...)
   styles.scss                   # estilos globales
