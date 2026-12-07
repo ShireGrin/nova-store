@@ -19,7 +19,6 @@ export const PROJECT_SUMMARY: string =
 
 export const PROJECT_LINKS: readonly ProjectLink[] = [
   { label: 'Demo', href: 'https://nova.shiregrin.co' },
-  { label: 'Repositorio', href: 'https://gitea.shiregrin.co/ShireGrin/nova-store' },
   { label: 'API dummyjson', href: 'https://dummyjson.com/products' }
 ];
 
@@ -99,6 +98,3 @@ export const PROJECT_DOCS_SECTIONS: readonly ProjectSection[] = [
   { id: 'accesibilidad', label: 'Accesibilidad' },
   { id: 'despliegue', label: 'Despliegue' }
 ];
-
-export const PROJECT_README_URL: string =
-  'https://gitea.shiregrin.co/ShireGrin/nova-store/src/branch/main/README.md';

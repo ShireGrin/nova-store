@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { PageHeaderComponent } from '../../components/page-header/page-header';
 import {
@@ -9,7 +10,6 @@ import {
   PROJECT_DOCS_SECTIONS,
   PROJECT_LINKS,
   PROJECT_PALETTE,
-  PROJECT_README_URL,
   PROJECT_STRUCTURE,
   PROJECT_SUMMARY
 } from '../../core/project-docs';
@@ -18,7 +18,7 @@ import {
   selector: 'app-docs',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeaderComponent],
+  imports: [PageHeaderComponent, RouterLink],
   templateUrl: './docs.html',
   styleUrl: './docs.scss'
 })
@@ -32,5 +32,4 @@ export class DocsPage {
   readonly decisions = PROJECT_DECISIONS;
   readonly accessibility = PROJECT_ACCESSIBILITY;
   readonly deployment = PROJECT_DEPLOYMENT;
-  readonly readmeUrl = PROJECT_README_URL;
 }
