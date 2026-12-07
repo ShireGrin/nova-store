@@ -1,0 +1,18 @@
+# Dependencias
+/node_modules
+
+# Compilación
+/dist
+/out-tsc
+
+# Entorno
+.env
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Angular
+.angular
