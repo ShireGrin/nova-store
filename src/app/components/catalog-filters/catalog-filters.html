@@ -2,21 +2,35 @@
   <div class="filters__tags">
     <div class="combo">
       <div class="combo__control">
-        <button
-          #trigger
-          type="button"
-          class="combo__trigger"
-          [attr.aria-expanded]="open()"
-          aria-haspopup="dialog"
-          (click)="toggleOpen()"
-          (keydown)="onTriggerKeydown($event)"
-        >
-          <span class="combo__trigger-label">Etiquetas</span>
+        <div class="combo__field">
+          <button
+            #trigger
+            type="button"
+            class="combo__trigger"
+            [attr.aria-expanded]="open()"
+            aria-haspopup="dialog"
+            (click)="toggleOpen()"
+            (keydown)="onTriggerKeydown($event)"
+          >
+            <span class="combo__trigger-label">Etiquetas</span>
+            @if (selectedCount() > 0) {
+              <span class="combo__badge">{{ selectedCount() }}</span>
+            }
+            <span class="combo__chevron" aria-hidden="true">▾</span>
+          </button>
           @if (selectedCount() > 0) {
-            <span class="combo__badge">{{ selectedCount() }}</span>
+            <button
+              type="button"
+              class="combo__clear"
+              [attr.aria-label]="'Quitar etiquetas seleccionadas'"
+              (click)="clearTags($event)"
+            >×</button>
           }
-          <span class="combo__chevron" aria-hidden="true">▾</span>
-        </button>
+        </div>
+
+        @if (selectedTags().length > 0 || sortKey() !== 'relevance' || hasOtherFilters()) {
+          <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
+        }
 
         @if (selectedChips().length > 0) {
           <div class="combo__chips">
@@ -93,10 +107,6 @@
         </div>
       }
     </div>
-
-    @if (selectedTags().length > 0 || sortKey() !== 'relevance') {
-      <button type="button" class="filters__clear" (click)="onClear()">Limpiar filtros</button>
-    }
   </div>
 
   <div class="filters__sort">

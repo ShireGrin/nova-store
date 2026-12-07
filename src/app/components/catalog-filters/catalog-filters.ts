@@ -72,15 +72,28 @@ function normalize(value: string): string {
         margin-block: var(--space-5);
       }
 
-      .filters__tags {
-        position: relative;
-        flex: 1 1 320px;
-        min-width: 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-2);
-      }
+  .filters__tags {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .filters__tags .combo {
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .combo__field {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
 
       .filters__label {
         font-size: var(--font-caption);
@@ -99,12 +112,12 @@ function normalize(value: string): string {
         max-width: 100%;
       }
 
-      .combo__trigger {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        max-width: 100%;
-        padding: var(--space-2) var(--space-3);
+  .combo__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-sm);
         background: var(--color-white);
@@ -138,19 +151,46 @@ function normalize(value: string): string {
         font-weight: 700;
       }
 
-      .combo__chevron {
-        font-size: var(--font-caption);
-        color: var(--color-text-muted);
-      }
+  .combo__chevron {
+    font-size: var(--font-caption);
+    color: var(--color-text-muted);
+  }
 
-      .combo__chips {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-1);
-        min-width: 0;
-        max-width: 100%;
-      }
+  .combo__clear {
+    position: absolute;
+    top: 50%;
+    right: var(--space-1);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-5);
+    height: var(--space-5);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+    font-size: var(--font-caption);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .combo__clear:hover,
+  .combo__clear:focus-visible {
+    background: var(--color-primary);
+    color: var(--color-white);
+    outline: none;
+  }
+
+  .combo__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    max-width: 100%;
+  }
 
       .chip {
         display: inline-flex;
@@ -387,6 +427,7 @@ export class CatalogFiltersComponent {
   readonly selectedTags = input<string[]>([]);
   readonly sortKey = input<SortKey>('relevance');
   readonly resultCount = input<number>(0);
+  readonly hasOtherFilters = input<boolean>(false);
 
   readonly tagsChange = output<string[]>();
   readonly sortChange = output<SortKey>();
@@ -495,6 +536,11 @@ export class CatalogFiltersComponent {
       return;
     }
     this.sortChange.emit(value);
+  }
+
+  protected clearTags(event: Event): void {
+    event.stopPropagation();
+    this.tagsChange.emit([]);
   }
 
   protected onClear(): void {

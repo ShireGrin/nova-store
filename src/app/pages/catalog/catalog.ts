@@ -271,6 +271,8 @@ export class CatalogPage implements OnInit {
   protected resetFilters(): void {
     this.query.set('');
     this.selectedTags.set([]);
+    this.sortKey.set('relevance');
+    this.pageSize.set(12);
     this.page.set(1);
   }
 
