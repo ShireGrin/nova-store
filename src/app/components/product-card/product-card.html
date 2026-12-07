@@ -1,8 +1,11 @@
-<a class="card" [routerLink]="['/producto', product().id]">
+<a class="card" [class.card--out]="isOutOfStock()" [routerLink]="['/producto', product().id]">
   <div class="card__media">
     <img [src]="product().thumbnail" [alt]="product().title" loading="lazy" />
     @if (discount(); as label) {
       <span class="badge-discount">{{ label }}</span>
+    }
+    @if (isOutOfStock()) {
+      <span class="badge-out" aria-hidden="true">Agotado</span>
     }
   </div>
   <div class="card__body">
